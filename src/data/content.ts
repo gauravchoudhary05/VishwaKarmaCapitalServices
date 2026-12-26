@@ -9,10 +9,54 @@ export interface ServiceOffering {
   readonly keyPoints: readonly [string, string, string];
 }
 
+export interface PartnerItem {
+  readonly name: string;
+  readonly monogram: string;
+  readonly logoSrc: string;
+}
+
+export interface ProcessStep {
+  readonly stepNumber: string;
+  readonly title: string;
+  readonly description: string;
+}
+
 export const BRAND = {
   name: "VishwaKarma Capital Services",
   subtitle: "Insurance, Finance & Partner Services Content",
 } as const;
+
+export const HERO_CONTENT = {
+  eyebrow: "VishwaKarma Capital Services",
+  headline: "Insurance, Auto & Property Finance—Structured Under One Roof.",
+  trustBar: [
+    { value: "06", label: "Insurance Lines" },
+    { value: "08", label: "Loan Verticals" },
+    { value: "14", label: "Automotive Brands" },
+    { value: "14+", label: "Banking & NBFC Partners" },
+  ] as const,
+} as const;
+
+export const HOW_IT_WORKS_STEPS: readonly ProcessStep[] = [
+  {
+    stepNumber: "01",
+    title: "Compare Plans & Lenders",
+    description:
+      "Evaluate insurance policies and financing options across leading public banks, private banks, NBFCs, and insurers.",
+  },
+  {
+    stepNumber: "02",
+    title: "Transparent Terms & Documentation",
+    description:
+      "Review clear coverage terms, repayment tenures, and eligibility paperwork with guided end-to-end assistance.",
+  },
+  {
+    stepNumber: "03",
+    title: "Smooth Issuance & Disbursal",
+    description:
+      "Complete formalities smoothly—from policy issuance or loan application through vehicle delivery and sanction.",
+  },
+] as const;
 
 export const ABOUT_CONTENT = {
   heading: "About VishwaKarma Capital Services",
@@ -222,6 +266,34 @@ export const AUTOMOTIVE_SECTION = {
   heading: "Automotive Brands We Work With",
   intro:
     "VishwaKarma Capital Services facilitates new car loans, used car financing, refinancing, and comprehensive motor insurance across India's leading mass-market, electric, and luxury car brands:",
+  brandItems: [
+    { name: "Mahindra", monogram: "MH", logoSrc: "/logos/car/mahindra.png" },
+    { name: "Honda", monogram: "HO", logoSrc: "/logos/car/Honda.png" },
+    { name: "Hyundai", monogram: "HY", logoSrc: "/logos/car/hyundai.png" },
+    {
+      name: "Maruti Suzuki",
+      monogram: "MS",
+      logoSrc: "/logos/car/maruti-suzuki.png",
+    },
+    {
+      name: "Mercedes-Benz",
+      monogram: "MB",
+      logoSrc: "/logos/car/mercedes-benz.png",
+    },
+    { name: "Audi", monogram: "AU", logoSrc: "/logos/car/audi.png" },
+    { name: "Jaguar", monogram: "JG", logoSrc: "/logos/car/jaguar.png" },
+    { name: "JSW", monogram: "JW", logoSrc: "/logos/car/jsw.png" },
+    { name: "MG", monogram: "MG", logoSrc: "/logos/car/mg.png" },
+    {
+      name: "Volkswagen (VW)",
+      monogram: "VW",
+      logoSrc: "/logos/car/volkswagen.png",
+    },
+    { name: "BMW", monogram: "BM", logoSrc: "/logos/car/bmw.png" },
+    { name: "Kia", monogram: "KA", logoSrc: "/logos/car/kia.png" },
+    { name: "Toyota", monogram: "TY", logoSrc: "/logos/car/toyota.png" },
+    { name: "VinFast", monogram: "VF", logoSrc: "/logos/car/vinfast.png" },
+  ] satisfies readonly PartnerItem[],
   brands: [
     "Mahindra",
     "Honda",
@@ -245,6 +317,58 @@ export const PARTNERS_SECTION = {
   intro:
     "Through our wide network of leading public sector banks, private sector banks, and trusted NBFCs, VishwaKarma Capital Services helps clients compare options and access financing tailored to their needs.",
   partnerBanksHeading: "Partner Banks",
+  partnerBankItems: [
+    {
+      name: "State Bank of India (SBI)",
+      monogram: "SB",
+      logoSrc: "/logos/banks/sbi.png",
+    },
+    {
+      name: "HDFC Bank",
+      monogram: "HD",
+      logoSrc: "/logos/banks/hdfc.png",
+    },
+    {
+      name: "Bank of Baroda (BOB)",
+      monogram: "BB",
+      logoSrc: "/logos/banks/bob.png",
+    },
+    {
+      name: "IDFC FIRST Bank",
+      monogram: "IF",
+      logoSrc: "/logos/banks/idfc-first.png",
+    },
+    {
+      name: "Union Bank of India",
+      monogram: "UB",
+      logoSrc: "/logos/banks/union-bank.png",
+    },
+    {
+      name: "Indian Bank / Indian Overseas Bank",
+      monogram: "IB",
+      logoSrc: "/logos/banks/indian-bank.png",
+    },
+    {
+      name: "Punjab National Bank (PNB)",
+      monogram: "PN",
+      logoSrc: "/logos/banks/pnb.png",
+    },
+    {
+      name: "Axis Bank",
+      monogram: "AX",
+      logoSrc: "/logos/banks/axis-bank.png",
+    },
+    {
+      name: "Canara Bank",
+      monogram: "CB",
+      logoSrc: "/logos/banks/canara-bank.png",
+    },
+    {
+      name: "Yes Bank",
+      monogram: "YB",
+      logoSrc: "/logos/banks/yes-bank.png",
+    },
+  ] satisfies readonly PartnerItem[],
   partnerBanks: [
     "State Bank of India (SBI)",
     "HDFC Bank",
@@ -260,6 +384,28 @@ export const PARTNERS_SECTION = {
   partnerBanksNetworkNote:
     "And all other leading public and private sector banks",
   nbfcHeading: "Finance Companies & NBFC Partners",
+  nbfcPartnerItems: [
+    {
+      name: "Bajaj Finance",
+      monogram: "BF",
+      logoSrc: "/logos/nbfc/bajaj-finance.webp",
+    },
+    {
+      name: "Tata Capital Finance",
+      monogram: "TC",
+      logoSrc: "/logos/nbfc/tata-capital.png",
+    },
+    {
+      name: "Shriram Finance",
+      monogram: "SF",
+      logoSrc: "/logos/nbfc/shriram-finance.png",
+    },
+    {
+      name: "SK Finance",
+      monogram: "SK",
+      logoSrc: "/logos/nbfc/sk-finance.png",
+    },
+  ] satisfies readonly PartnerItem[],
   nbfcPartners: [
     "Bajaj Finance",
     "Tata Capital Finance",

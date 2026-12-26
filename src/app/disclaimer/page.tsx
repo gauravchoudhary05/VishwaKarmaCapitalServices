@@ -48,7 +48,7 @@ export default function DisclaimerPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="border border-hairline bg-surface divide-y divide-hairline lg:col-span-8">
+          <div className="overflow-hidden rounded-lg border border-hairline bg-surface divide-y divide-hairline lg:col-span-8">
             {DISCLAIMER_CONTENT.fullSections.map((section) => (
               <article key={section.indexLabel} className="p-6 sm:p-8">
                 <div className="flex items-baseline gap-3">
@@ -68,7 +68,7 @@ export default function DisclaimerPage() {
 
           <aside
             aria-label="Advisory Contact Summary"
-            className="h-fit border border-hairline bg-surface lg:col-span-4"
+            className="h-fit overflow-hidden rounded-lg border border-hairline bg-surface lg:col-span-4"
           >
             <div className="border-b border-hairline px-6 py-4">
               <h2 className="font-sans text-xs font-semibold tracking-[0.08em] text-navy uppercase">
@@ -134,7 +134,7 @@ export default function DisclaimerPage() {
             <div className="border-t border-hairline p-6">
               <Link
                 href="/#consultation"
-                className="inline-flex w-full items-center justify-center rounded-[2px] border border-navy bg-navy px-5 py-3 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-navy bg-navy px-5 py-3 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
               >
                 Request Callback
               </Link>

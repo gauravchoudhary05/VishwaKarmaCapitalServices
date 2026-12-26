@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { RevealSection } from "@/components/ui/RevealSection";
 import {
   calculateEmi,
   clampNumber,
@@ -19,6 +20,69 @@ interface LoanInputValues {
 
 type TenureUnit = "years" | "months";
 type DraftField = "amount" | "rate" | "tenure";
+
+function EmiDonutChart({
+  principalPercent,
+  interestPercent,
+}: Readonly<{
+  principalPercent: number;
+  interestPercent: number;
+}>) {
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const principalLength = (principalPercent / 100) * circumference;
+  const interestLength = (interestPercent / 100) * circumference;
+
+  return (
+    <div className="relative flex h-28 w-28 shrink-0 items-center justify-center">
+      <svg
+        viewBox="0 0 112 112"
+        className="h-28 w-28 -rotate-90"
+        role="img"
+        aria-label={`Principal ${principalPercent}% and Interest ${interestPercent}%`}
+      >
+        <circle
+          cx="56"
+          cy="56"
+          r={radius}
+          fill="none"
+          stroke="#E2DFD7"
+          strokeWidth="12"
+        />
+        <circle
+          cx="56"
+          cy="56"
+          r={radius}
+          fill="none"
+          stroke="#A67C37"
+          strokeWidth="12"
+          strokeDasharray={`${interestLength} ${circumference}`}
+          strokeDashoffset={-principalLength}
+          className="transition-all duration-300 ease-out"
+        />
+        <circle
+          cx="56"
+          cy="56"
+          r={radius}
+          fill="none"
+          stroke="#0F2342"
+          strokeWidth="12"
+          strokeDasharray={`${principalLength} ${circumference}`}
+          strokeDashoffset={0}
+          className="transition-all duration-300 ease-out"
+        />
+      </svg>
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+        <span className="font-serif text-base font-semibold text-navy tabular-nums">
+          {principalPercent}%
+        </span>
+        <span className="text-[10px] font-medium tracking-[0.04em] text-charcoal uppercase">
+          Principal
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function EmiEstimator() {
   const { emiLoanId, selectEmiLoan, attachEmiEstimate } = useServiceSelection();
@@ -201,7 +265,7 @@ export function EmiEstimator() {
       aria-labelledby="emi-heading"
       className="border-b border-hairline bg-alabaster"
     >
-      <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-24">
+      <RevealSection className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-20">
         <div className="max-w-[68ch]">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-[1px] w-8 bg-brass" />
@@ -221,7 +285,7 @@ export function EmiEstimator() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 border border-hairline bg-surface lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_14px_36px_-12px_rgba(15,35,66,0.1)] lg:grid-cols-12">
           <div className="space-y-8 border-b border-hairline p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-b-0 lg:p-10">
             <div>
               <label
@@ -237,7 +301,7 @@ export function EmiEstimator() {
                   setDraft(null);
                   selectEmiLoan(event.target.value);
                 }}
-                className="mt-2.5 w-full rounded-[2px] border border-hairline bg-alabaster/60 px-3.5 py-3 text-sm font-medium text-navy focus:border-navy"
+                className="mt-2.5 w-full rounded-lg border border-hairline bg-alabaster/60 px-3.5 py-3 text-sm font-medium text-navy focus:border-navy"
               >
                 {LOAN_PRESETS.map((option) => (
                   <option key={option.id} value={option.id}>
@@ -268,7 +332,7 @@ export function EmiEstimator() {
                     value={amountInputValue}
                     onChange={(event) => handleAmountChange(event.target.value)}
                     onBlur={handleAmountBlur}
-                    className="w-36 rounded-[2px] border border-hairline bg-surface px-3 py-1.5 text-right text-sm font-semibold text-navy tabular-nums focus:border-navy"
+                    className="w-36 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-right text-sm font-semibold text-navy tabular-nums focus:border-navy"
                   />
                 </div>
               </div>
@@ -292,7 +356,7 @@ export function EmiEstimator() {
                     });
                   }
                 }}
-                className="mt-4 h-1.5 w-full cursor-pointer appearance-none bg-hairline accent-navy"
+                className="mt-4 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-hairline accent-navy"
               />
               <div className="mt-2 flex justify-between text-xs text-charcoal tabular-nums">
                 <span>{formatInrCompact(preset.minAmount)}</span>
@@ -318,7 +382,7 @@ export function EmiEstimator() {
                     value={rateInputValue}
                     onChange={(event) => handleRateChange(event.target.value)}
                     onBlur={handleRateBlur}
-                    className="w-24 rounded-[2px] border border-hairline bg-surface px-3 py-1.5 text-right text-sm font-semibold text-navy tabular-nums focus:border-navy"
+                    className="w-24 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-right text-sm font-semibold text-navy tabular-nums focus:border-navy"
                   />
                   <span className="text-xs font-medium text-charcoal">%</span>
                 </div>
@@ -343,7 +407,7 @@ export function EmiEstimator() {
                     });
                   }
                 }}
-                className="mt-4 h-1.5 w-full cursor-pointer appearance-none bg-hairline accent-navy"
+                className="mt-4 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-hairline accent-navy"
               />
               <div className="mt-2 flex justify-between text-xs text-charcoal tabular-nums">
                 <span>{preset.minRate}%</span>
@@ -363,7 +427,7 @@ export function EmiEstimator() {
                   <div
                     role="group"
                     aria-label="Tenure unit"
-                    className="inline-flex border border-hairline"
+                    className="inline-flex overflow-hidden rounded-lg border border-hairline"
                   >
                     <button
                       type="button"
@@ -371,7 +435,7 @@ export function EmiEstimator() {
                         setDraft(null);
                         setTenureUnit("years");
                       }}
-                      className={`px-2.5 py-1 text-xs font-medium transition-colors ${
+                      className={`px-3 py-1 text-xs font-medium transition-colors ${
                         tenureUnit === "years"
                           ? "bg-navy text-surface"
                           : "bg-surface text-charcoal hover:text-navy"
@@ -385,7 +449,7 @@ export function EmiEstimator() {
                         setDraft(null);
                         setTenureUnit("months");
                       }}
-                      className={`px-2.5 py-1 text-xs font-medium transition-colors ${
+                      className={`px-3 py-1 text-xs font-medium transition-colors ${
                         tenureUnit === "months"
                           ? "bg-navy text-surface"
                           : "bg-surface text-charcoal hover:text-navy"
@@ -403,7 +467,7 @@ export function EmiEstimator() {
                     value={tenureInputValue}
                     onChange={(event) => handleTenureChange(event.target.value)}
                     onBlur={handleTenureBlur}
-                    className="w-20 rounded-[2px] border border-hairline bg-surface px-3 py-1.5 text-right text-sm font-semibold text-navy tabular-nums focus:border-navy"
+                    className="w-20 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-right text-sm font-semibold text-navy tabular-nums focus:border-navy"
                   />
                 </div>
               </div>
@@ -427,7 +491,7 @@ export function EmiEstimator() {
                     });
                   }
                 }}
-                className="mt-4 h-1.5 w-full cursor-pointer appearance-none bg-hairline accent-navy"
+                className="mt-4 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-hairline accent-navy"
               />
               <div className="mt-2 flex justify-between text-xs text-charcoal tabular-nums">
                 <span>{formatTenureRangeLabel(minTenureDisplayed)}</span>
@@ -436,22 +500,47 @@ export function EmiEstimator() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between bg-alabaster/50 p-6 sm:p-8 lg:col-span-6 lg:p-10">
-            <div>
-              <div className="border border-navy bg-navy p-6 text-surface">
-                <p className="text-xs font-medium tracking-[0.08em] text-[#E2DFD7] uppercase">
-                  Estimated Monthly EMI
-                </p>
-                <p className="mt-2 font-serif text-4xl leading-tight font-medium tracking-[-0.02em] text-surface tabular-nums sm:text-[2.75rem]">
-                  {formatInr(result.monthlyEmi)}
-                </p>
-                <p className="mt-2 text-xs text-[#E2DFD7] tabular-nums">
-                  {preset.label} &middot; {currentValues.tenureMonths} months at{" "}
-                  {currentValues.rate}% p.a.
-                </p>
+          <div className="flex flex-col justify-between bg-alabaster/45 p-6 sm:p-8 lg:col-span-6 lg:p-10">
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 items-center gap-6 rounded-lg border border-hairline bg-surface p-5 sm:grid-cols-12 sm:p-6">
+                <div className="rounded-lg bg-navy p-5 text-surface sm:col-span-7">
+                  <p className="text-xs font-medium tracking-[0.08em] text-brass-light uppercase">
+                    Estimated Monthly EMI
+                  </p>
+                  <p className="mt-2 font-serif text-3xl leading-tight font-medium tracking-[-0.02em] text-surface tabular-nums sm:text-[2.4rem]">
+                    {formatInr(result.monthlyEmi)}
+                  </p>
+                  <p className="mt-2 text-xs text-[#E2DFD7] tabular-nums">
+                    {preset.label} &middot; {currentValues.tenureMonths} months at{" "}
+                    {currentValues.rate}% p.a.
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-center justify-center gap-3 sm:col-span-5">
+                  <EmiDonutChart
+                    principalPercent={result.principalPercent}
+                    interestPercent={result.interestPercent}
+                  />
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-charcoal tabular-nums">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-2.5 w-2.5 rounded-full bg-navy"
+                      />
+                      Principal ({result.principalPercent}%)
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-2.5 w-2.5 rounded-full bg-brass"
+                      />
+                      Interest ({result.interestPercent}%)
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <dl className="mt-6 divide-y divide-hairline border border-hairline bg-surface">
+              <dl className="divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-surface">
                 <div className="flex items-center justify-between gap-4 px-5 py-4">
                   <dt className="text-sm text-charcoal">Principal Amount</dt>
                   <dd className="text-sm font-semibold text-navy tabular-nums">
@@ -475,38 +564,6 @@ export function EmiEstimator() {
                   </dd>
                 </div>
               </dl>
-
-              <div className="mt-6 border border-hairline bg-surface p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal tabular-nums">
-                  <span className="inline-flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="inline-block h-2.5 w-2.5 bg-navy"
-                    />
-                    Principal ({result.principalPercent}%)
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="inline-block h-2.5 w-2.5 bg-brass"
-                    />
-                    Interest ({result.interestPercent}%)
-                  </span>
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="mt-3 flex h-2.5 w-full overflow-hidden bg-hairline"
-                >
-                  <div
-                    className="h-full bg-navy transition-all duration-150"
-                    style={{ width: `${result.principalPercent}%` }}
-                  />
-                  <div
-                    className="h-full bg-brass transition-all duration-150"
-                    style={{ width: `${result.interestPercent}%` }}
-                  />
-                </div>
-              </div>
             </div>
 
             <div className="mt-6">
@@ -519,14 +576,14 @@ export function EmiEstimator() {
               <a
                 href="#consultation"
                 onClick={handleDiscussEstimate}
-                className="mt-4 inline-flex w-full items-center justify-center rounded-[2px] border border-navy bg-navy px-5 py-3.5 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
+                className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-navy bg-navy px-5 py-3.5 text-sm font-medium text-surface shadow-[0_6px_18px_-6px_rgba(15,35,66,0.28)] transition-colors hover:bg-[#19335c]"
               >
                 Discuss This Estimate
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </RevealSection>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { RevealSection } from "@/components/ui/RevealSection";
 import {
   ALL_SERVICES,
   buildWhatsAppUrl,
@@ -128,9 +129,9 @@ export function ConsultationForm() {
     <section
       id="consultation"
       aria-labelledby="consultation-heading"
-      className="border-b border-hairline bg-alabaster"
+      className="border-b border-hairline bg-surface"
     >
-      <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-24">
+      <RevealSection className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-20">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
@@ -152,8 +153,8 @@ export function ConsultationForm() {
               documentation smoothly—all under one roof.
             </p>
 
-            <div className="mt-8 border border-hairline bg-surface">
-              <div className="border-b border-hairline px-5 py-3.5">
+            <div className="mt-8 overflow-hidden rounded-lg border border-hairline bg-alabaster/45">
+              <div className="border-b border-hairline bg-alabaster px-5 py-3.5">
                 <h3 className="font-sans text-xs font-semibold tracking-[0.08em] text-navy uppercase">
                   Direct Contact Details
                 </h3>
@@ -215,7 +216,7 @@ export function ConsultationForm() {
               </dl>
             </div>
 
-            <div className="mt-6 border border-hairline bg-surface p-5">
+            <div className="mt-6 rounded-lg border border-hairline bg-alabaster/45 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-navy">
@@ -230,7 +231,7 @@ export function ConsultationForm() {
                     href={whatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-navy px-4 py-2 text-xs font-medium text-surface transition-colors hover:bg-[#19335c]"
+                    className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-4 py-2 text-xs font-medium text-surface transition-colors hover:bg-[#19335c]"
                   >
                     Chat on WhatsApp
                   </a>
@@ -238,7 +239,7 @@ export function ConsultationForm() {
                     type="button"
                     aria-expanded={showWhatsAppDraft}
                     onClick={() => setShowWhatsAppDraft((prev) => !prev)}
-                    className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-transparent px-3.5 py-2 text-xs font-medium text-navy transition-colors hover:bg-alabaster"
+                    className="inline-flex items-center justify-center rounded-lg border border-navy/30 bg-surface px-3.5 py-2 text-xs font-medium text-navy transition-colors hover:border-navy hover:bg-alabaster"
                   >
                     {showWhatsAppDraft ? "Hide Message" : "Preview Message"}
                   </button>
@@ -250,7 +251,7 @@ export function ConsultationForm() {
                   <p className="text-xs font-medium text-brass-text uppercase tabular-nums">
                     Prepared Message for {CONTACT_DETAILS.whatsapp}
                   </p>
-                  <p className="mt-2 border border-hairline bg-alabaster px-3.5 py-2.5 text-xs leading-relaxed text-charcoal">
+                  <p className="mt-2 rounded-lg border border-hairline bg-surface px-3.5 py-2.5 text-xs leading-relaxed text-charcoal">
                     {whatsAppDraftMessage}
                   </p>
                 </div>
@@ -258,7 +259,7 @@ export function ConsultationForm() {
             </div>
           </div>
 
-          <div className="border border-hairline bg-surface p-6 sm:p-8 lg:col-span-7 lg:p-10">
+          <div className="rounded-lg border border-hairline bg-surface p-6 shadow-[0_14px_36px_-12px_rgba(15,35,66,0.1)] sm:p-8 lg:col-span-7 lg:p-10">
             {submitted ? (
               <div
                 role="status"
@@ -300,7 +301,7 @@ export function ConsultationForm() {
                   .
                 </p>
 
-                <dl className="divide-y divide-hairline border border-hairline bg-alabaster/50">
+                <dl className="divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-alabaster/50">
                   <div className="flex flex-wrap justify-between gap-2 px-4 py-3 text-sm">
                     <dt className="text-charcoal">Contact Number</dt>
                     <dd className="font-medium text-navy tabular-nums">
@@ -346,14 +347,14 @@ export function ConsultationForm() {
                     href={whatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-navy px-5 py-3 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
+                    className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-5 py-3 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
                   >
                     Send on WhatsApp
                   </a>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-transparent px-5 py-3 text-sm font-medium text-navy transition-colors hover:bg-alabaster"
+                    className="inline-flex items-center justify-center rounded-lg border border-navy/30 bg-surface px-5 py-3 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-alabaster"
                   >
                     Submit Another Request
                   </button>
@@ -372,7 +373,7 @@ export function ConsultationForm() {
                 </div>
 
                 {emiSummaryText && (
-                  <div className="flex items-start justify-between gap-4 border border-hairline bg-alabaster px-4 py-3">
+                  <div className="flex items-start justify-between gap-4 rounded-lg border border-hairline bg-alabaster px-4 py-3">
                     <div>
                       <p className="text-[11px] font-semibold tracking-[0.06em] text-brass-text uppercase">
                         Attached Loan EMI Estimate
@@ -416,7 +417,7 @@ export function ConsultationForm() {
                       aria-describedby={
                         errors.fullName ? "callback-name-error" : undefined
                       }
-                      className="mt-2 w-full rounded-[2px] border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-charcoal/50 focus:border-navy"
+                      className="mt-2 w-full rounded-lg border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-charcoal/50 focus:border-navy"
                       placeholder="Enter your full name"
                     />
                     {errors.fullName && (
@@ -454,7 +455,7 @@ export function ConsultationForm() {
                       aria-describedby={
                         errors.phone ? "callback-phone-error" : undefined
                       }
-                      className="mt-2 w-full rounded-[2px] border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy tabular-nums placeholder:text-charcoal/50 focus:border-navy"
+                      className="mt-2 w-full rounded-lg border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy tabular-nums placeholder:text-charcoal/50 focus:border-navy"
                       placeholder="10-digit mobile number"
                     />
                     {errors.phone && (
@@ -493,7 +494,7 @@ export function ConsultationForm() {
                       aria-describedby={
                         errors.email ? "callback-email-error" : undefined
                       }
-                      className="mt-2 w-full rounded-[2px] border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-charcoal/50 focus:border-navy"
+                      className="mt-2 w-full rounded-lg border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-charcoal/50 focus:border-navy"
                       placeholder="name@example.com"
                     />
                     {errors.email && (
@@ -521,7 +522,7 @@ export function ConsultationForm() {
                       onChange={(event) =>
                         requestConsultationForService(event.target.value)
                       }
-                      className="mt-2 w-full rounded-[2px] border border-hairline bg-surface px-3.5 py-2.5 text-sm font-medium text-navy focus:border-navy"
+                      className="mt-2 w-full rounded-lg border border-hairline bg-surface px-3.5 py-2.5 text-sm font-medium text-navy focus:border-navy"
                     >
                       <optgroup label={INSURANCE_SECTION.heading}>
                         {INSURANCE_SECTION.services.map((service) => (
@@ -554,7 +555,7 @@ export function ConsultationForm() {
                     rows={3}
                     value={notes}
                     onChange={(event) => setNotes(event.target.value)}
-                    className="mt-2 w-full rounded-[2px] border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-charcoal/50 focus:border-navy"
+                    className="mt-2 w-full rounded-lg border border-hairline bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-charcoal/50 focus:border-navy"
                     placeholder="Preferred city, vehicle brand, or policy/loan requirement"
                   />
                 </div>
@@ -562,7 +563,7 @@ export function ConsultationForm() {
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-navy px-6 py-3.5 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
+                    className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-6 py-3.5 text-sm font-medium text-surface shadow-[0_6px_16px_-6px_rgba(15,35,66,0.28)] transition-colors hover:bg-[#19335c]"
                   >
                     Request Callback
                   </button>
@@ -574,7 +575,7 @@ export function ConsultationForm() {
             )}
           </div>
         </div>
-      </div>
+      </RevealSection>
     </section>
   );
 }

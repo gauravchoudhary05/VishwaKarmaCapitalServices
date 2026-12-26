@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { RevealSection } from "@/components/ui/RevealSection";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import {
   FINANCE_SECTION,
   INSURANCE_SECTION,
@@ -58,7 +60,7 @@ function ServiceActions({
       <a
         href="#consultation"
         onClick={handleConsultationClick}
-        className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-navy px-5 py-3 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
+        className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-5 py-3 text-sm font-medium text-surface shadow-[0_6px_16px_-6px_rgba(15,35,66,0.28)] transition-colors hover:bg-[#19335c]"
       >
         Inquire about {service.title}
       </a>
@@ -67,7 +69,7 @@ function ServiceActions({
         <a
           href="#emi-estimator"
           onClick={handleEmiClick}
-          className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-transparent px-5 py-3 text-sm font-medium text-navy transition-colors hover:bg-alabaster"
+          className="inline-flex items-center justify-center rounded-lg border border-navy/30 bg-surface px-5 py-3 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-alabaster"
         >
           Estimate Monthly EMI
         </a>
@@ -132,7 +134,7 @@ export function ServiceExplorer() {
       aria-labelledby="services-heading"
       className="border-b border-hairline bg-alabaster"
     >
-      <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-24">
+      <RevealSection className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-20">
         <div className="max-w-[70ch]">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-[1px] w-8 bg-brass" />
@@ -144,7 +146,7 @@ export function ServiceExplorer() {
             id="services-heading"
             className="mt-4 font-serif text-3xl leading-[1.18] font-medium tracking-[-0.02em] text-navy md:text-4xl"
           >
-            {INSURANCE_SECTION.heading} &amp; {FINANCE_SECTION.heading}
+            Insurance &amp; Financial Solutions
           </h2>
         </div>
 
@@ -209,8 +211,8 @@ export function ServiceExplorer() {
           </p>
 
           <div className="mt-8 hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
-            <div className="border border-hairline bg-alabaster lg:col-span-5">
-              <div className="border-b border-hairline bg-surface px-5 py-3">
+            <div className="overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_8px_24px_-10px_rgba(15,35,66,0.06)] lg:col-span-5">
+              <div className="border-b border-hairline bg-alabaster/60 px-5 py-3">
                 <p className="text-xs font-semibold tracking-[0.08em] text-navy uppercase">
                   {currentSection.heading} Index ({totalLabel})
                 </p>
@@ -224,23 +226,34 @@ export function ServiceExplorer() {
                         type="button"
                         aria-current={isActive ? "true" : undefined}
                         onClick={() => selectService(activeTab, service.id)}
-                        className={`flex w-full items-center justify-between gap-4 border-l-2 px-5 py-4 text-left transition-colors ${
+                        className={`flex w-full items-center justify-between gap-4 border-l-2 px-5 py-3.5 text-left transition-colors ${
                           isActive
-                            ? "border-l-brass bg-surface text-navy"
-                            : "border-l-transparent bg-alabaster text-charcoal hover:bg-surface/70 hover:text-navy"
+                            ? "border-l-brass bg-alabaster/70 text-navy"
+                            : "border-l-transparent bg-surface text-charcoal hover:bg-alabaster/40 hover:text-navy"
                         }`}
                       >
-                        <div className="flex items-baseline gap-3.5">
-                          <span className="font-serif text-sm text-brass-text tabular-nums">
-                            {service.indexLabel}
-                          </span>
+                        <div className="flex items-center gap-3">
                           <span
-                            className={`text-sm ${
-                              isActive ? "font-semibold" : "font-medium"
+                            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${
+                              isActive
+                                ? "border-brass/40 bg-surface text-navy"
+                                : "border-hairline bg-alabaster/50 text-charcoal"
                             }`}
                           >
-                            {service.title}
+                            <ServiceIcon serviceId={service.id} />
                           </span>
+                          <div className="flex items-baseline gap-2.5">
+                            <span className="font-serif text-xs text-brass-text tabular-nums">
+                              {service.indexLabel}
+                            </span>
+                            <span
+                              className={`text-sm ${
+                                isActive ? "font-semibold" : "font-medium"
+                              }`}
+                            >
+                              {service.title}
+                            </span>
+                          </div>
                         </div>
                         <span
                           aria-hidden="true"
@@ -257,11 +270,16 @@ export function ServiceExplorer() {
               </ul>
             </div>
 
-            <article className="border border-hairline bg-surface p-8 lg:col-span-7 lg:p-10">
+            <article className="rounded-lg border border-hairline bg-surface p-8 shadow-[0_14px_34px_-12px_rgba(15,35,66,0.1)] lg:col-span-7 lg:p-10">
               <div className="flex items-center justify-between border-b border-hairline pb-4">
-                <span className="text-xs font-medium tracking-[0.08em] text-brass-text uppercase tabular-nums">
-                  {activeService.indexLabel} / {totalLabel}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-brass/40 bg-alabaster text-navy">
+                    <ServiceIcon serviceId={activeService.id} />
+                  </span>
+                  <span className="text-xs font-medium tracking-[0.08em] text-brass-text uppercase tabular-nums">
+                    {activeService.indexLabel} / {totalLabel}
+                  </span>
+                </div>
                 <span className="text-xs font-medium text-charcoal">
                   {currentSection.heading}
                 </span>
@@ -287,7 +305,7 @@ export function ServiceExplorer() {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-brass"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass"
                       />
                       <span>{point}</span>
                     </li>
@@ -299,7 +317,7 @@ export function ServiceExplorer() {
             </article>
           </div>
 
-          <div className="mt-6 border border-hairline bg-surface divide-y divide-hairline lg:hidden">
+          <div className="mt-6 overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_8px_24px_-10px_rgba(15,35,66,0.08)] divide-y divide-hairline lg:hidden">
             {services.map((service) => {
               const isCollapsed =
                 collapsedState?.id === service.id &&
@@ -313,19 +331,24 @@ export function ServiceExplorer() {
                     aria-expanded={isExpanded}
                     aria-controls={`accordion-panel-${service.id}`}
                     onClick={() => handleMobileToggle(service.id)}
-                    className={`flex w-full items-center justify-between gap-4 border-l-2 px-4 py-4 text-left transition-colors ${
+                    className={`flex w-full items-center justify-between gap-3 border-l-2 px-4 py-4 text-left transition-colors ${
                       isExpanded
                         ? "border-l-brass bg-surface text-navy"
                         : "border-l-transparent bg-surface text-charcoal"
                     }`}
                   >
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-serif text-sm text-brass-text tabular-nums">
-                        {service.indexLabel}
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-hairline bg-alabaster text-navy">
+                        <ServiceIcon serviceId={service.id} />
                       </span>
-                      <span className="font-serif text-lg font-medium text-navy">
-                        {service.title}
-                      </span>
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="font-serif text-xs text-brass-text tabular-nums">
+                          {service.indexLabel}
+                        </span>
+                        <span className="font-serif text-lg font-medium text-navy">
+                          {service.title}
+                        </span>
+                      </div>
                     </div>
                     <ChevronIcon expanded={isExpanded} />
                   </button>
@@ -347,7 +370,7 @@ export function ServiceExplorer() {
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-2 h-1.5 w-1.5 shrink-0 bg-brass"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass"
                             />
                             <span>{point}</span>
                           </li>
@@ -362,7 +385,7 @@ export function ServiceExplorer() {
             })}
           </div>
         </div>
-      </div>
+      </RevealSection>
     </section>
   );
 }

@@ -179,7 +179,7 @@ export function SiteHeader() {
             {openDropdown === "insurance" && (
               <div
                 id="nav-dropdown-insurance"
-                className="absolute top-full left-0 z-50 mt-3 w-72 border border-hairline bg-surface"
+                className="absolute top-full left-0 z-50 mt-3 w-72 overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_14px_32px_-8px_rgba(15,35,66,0.14)]"
               >
                 <div className="border-b border-hairline px-4 py-2.5">
                   <p className="text-[11px] font-medium tracking-[0.08em] text-brass-text uppercase">
@@ -233,7 +233,7 @@ export function SiteHeader() {
             {openDropdown === "finance" && (
               <div
                 id="nav-dropdown-finance"
-                className="absolute top-full left-0 z-50 mt-3 w-80 border border-hairline bg-surface"
+                className="absolute top-full left-0 z-50 mt-3 w-80 overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_14px_32px_-8px_rgba(15,35,66,0.14)]"
               >
                 <div className="border-b border-hairline px-4 py-2.5">
                   <p className="text-[11px] font-medium tracking-[0.08em] text-brass-text uppercase">
@@ -281,7 +281,7 @@ export function SiteHeader() {
           <Link
             href="/#consultation"
             onClick={closeMenus}
-            className="inline-flex items-center justify-center rounded-[2px] border border-navy bg-navy px-4 py-2.5 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
+            className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-4 py-2.5 text-sm font-medium text-surface transition-colors hover:bg-[#19335c]"
           >
             Request Callback
           </Link>
@@ -294,7 +294,7 @@ export function SiteHeader() {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav-drawer"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-hairline bg-surface text-navy lg:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-navy lg:hidden"
         >
           <MenuToggleIcon open={mobileMenuOpen} />
         </button>
@@ -407,7 +407,7 @@ export function SiteHeader() {
               <Link
                 href="/#consultation"
                 onClick={closeMenus}
-                className="inline-flex w-full items-center justify-center rounded-[2px] border border-navy bg-navy px-4 py-3 text-sm font-medium text-surface"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-navy bg-navy px-4 py-3 text-sm font-medium text-surface"
               >
                 Request Callback
               </Link>
