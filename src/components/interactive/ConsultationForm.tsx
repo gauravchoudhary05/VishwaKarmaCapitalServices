@@ -71,7 +71,7 @@ export function ConsultationForm() {
     ? `${emiSummary.loanType} — Principal ${formatInr(emiSummary.principalInr)}, ${emiSummary.tenureMonths} months at ${emiSummary.interestRate}% p.a. (Indicative EMI: ${formatInr(emiSummary.monthlyEmi)}/mo)`
     : null;
 
-  const whatsAppDraftMessage = `Hello VishwaKarma Capital Services, I would like advisory guidance regarding ${selectedService.title}.${
+  const whatsAppDraftMessage = `Hello VishwaKarma Capital Services, I would like guidance regarding ${selectedService.title}.${
     emiSummaryText ? ` Reference estimate: ${emiSummaryText}.` : ""
   }`;
 
@@ -163,6 +163,15 @@ export function ConsultationForm() {
               <dl className="divide-y divide-hairline">
                 <div className="px-5 py-4">
                   <dt className="text-xs font-medium tracking-[0.06em] text-brass-text uppercase">
+                    Director
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-navy">
+                    {CONTACT_DETAILS.director}
+                  </dd>
+                </div>
+
+                <div className="px-5 py-4">
+                  <dt className="text-xs font-medium tracking-[0.06em] text-brass-text uppercase">
                     Phone
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-navy tabular-nums">
@@ -220,7 +229,7 @@ export function ConsultationForm() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-navy">
-                    WhatsApp Advisory CTA
+                    Direct WhatsApp
                   </p>
                   <p className="mt-0.5 text-xs text-charcoal tabular-nums">
                     WhatsApp: {CONTACT_DETAILS.whatsapp}

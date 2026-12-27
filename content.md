@@ -152,6 +152,7 @@
 - SK Finance
 
 ## Contact & Regulatory Details
+- **Director:** Uttam Chand Jangid
 - **Phone:** 9509189199
 - **WhatsApp:** 9509189919
 - **Email:** uttamchandjangid@gmail.com

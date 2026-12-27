@@ -463,6 +463,7 @@ export const PARTNERS_SECTION = {
 } as const;
 
 export const CONTACT_DETAILS = {
+  director: "Uttam Chand Jangid",
   phone: "9509189199",
   phoneHref: "tel:+919509189199",
   whatsapp: "9509189919",

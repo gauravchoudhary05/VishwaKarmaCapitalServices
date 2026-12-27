@@ -79,6 +79,15 @@ export default function DisclaimerPage() {
             <dl className="divide-y divide-hairline">
               <div className="px-6 py-4">
                 <dt className="text-xs font-medium tracking-[0.06em] text-brass-text uppercase">
+                  Director
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-navy">
+                  {CONTACT_DETAILS.director}
+                </dd>
+              </div>
+
+              <div className="px-6 py-4">
+                <dt className="text-xs font-medium tracking-[0.06em] text-brass-text uppercase">
                   Phone
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-navy tabular-nums">

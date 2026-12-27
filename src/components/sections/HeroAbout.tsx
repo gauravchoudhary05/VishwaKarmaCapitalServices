@@ -96,13 +96,13 @@ export function HeroAbout() {
               </a>
               <a
                 href={buildWhatsAppUrl(
-                  "Hello VishwaKarma Capital Services, I would like advisory guidance regarding your insurance and loan services.",
+                  "Hello VishwaKarma Capital Services, I would like guidance regarding your insurance and loan services.",
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-lg border border-white/30 bg-white/[0.06] px-6 py-3 text-sm font-medium text-alabaster transition-colors hover:border-white/60 hover:bg-white/[0.12] sm:py-3.5"
               >
-                WhatsApp Advisory
+                Chat on WhatsApp
               </a>
             </div>
 

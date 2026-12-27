@@ -68,6 +68,11 @@ const financialServiceSchema = {
     "@type": "Country",
     name: "India",
   },
+  founder: {
+    "@type": "Person",
+    name: CONTACT_DETAILS.director,
+    jobTitle: "Director",
+  },
   telephone: CONTACT_DETAILS.phone,
   email: CONTACT_DETAILS.email,
   address: {

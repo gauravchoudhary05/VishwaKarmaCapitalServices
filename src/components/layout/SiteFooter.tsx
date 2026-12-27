@@ -97,6 +97,12 @@ export function SiteFooter() {
             </h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div>
+                <dt className="text-xs text-[#E2DFD7]">Director</dt>
+                <dd className="mt-0.5 text-surface">
+                  {CONTACT_DETAILS.director}
+                </dd>
+              </div>
+              <div>
                 <dt className="text-xs text-[#E2DFD7]">Phone</dt>
                 <dd className="mt-0.5 text-surface tabular-nums">
                   <a
