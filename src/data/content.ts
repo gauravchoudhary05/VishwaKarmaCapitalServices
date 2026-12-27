@@ -5,6 +5,8 @@ export interface ServiceOffering {
   readonly indexLabel: string;
   readonly category: ServiceCategory;
   readonly title: string;
+  readonly shortLabel: string;
+  readonly highlight: string;
   readonly overview: string;
   readonly keyPoints: readonly [string, string, string];
 }
@@ -27,8 +29,12 @@ export const BRAND = {
 } as const;
 
 export const HERO_CONTENT = {
-  eyebrow: "VishwaKarma Capital Services",
+  eyebrow: "INSURANCE & FINANCIAL ADVISORY · JAIPUR",
   headline: "Insurance, Auto & Property Finance—Structured Under One Roof.",
+  summary:
+    "Compare transparent plans across India's leading banks, NBFCs, and insurers—with end-to-end documentation handled for you.",
+  trustCaption:
+    "Facilitating across SBI · HDFC · Axis · Bajaj Finance · Tata Capital & 14+ partners",
   trustBar: [
     { value: "06", label: "Insurance Lines" },
     { value: "08", label: "Loan Verticals" },
@@ -74,6 +80,9 @@ export const INSURANCE_SECTION = {
       indexLabel: "01",
       category: "insurance",
       title: "Life Insurance",
+      shortLabel: "Life",
+      highlight:
+        "Life insurance creates long-term financial security for your loved ones while helping you build disciplined savings for future milestones.",
       overview:
         "Life insurance creates long-term financial security for your loved ones while helping you build disciplined savings for future milestones. VishwaKarma Capital Services guides you through endowment, savings, and whole-life insurance plans that protect your family's financial stability against life's uncertainties.",
       keyPoints: [
@@ -87,6 +96,9 @@ export const INSURANCE_SECTION = {
       indexLabel: "02",
       category: "insurance",
       title: "Health Insurance",
+      shortLabel: "Health",
+      highlight:
+        "Our health insurance plans offer individual and family floater coverage so you and your family can access quality medical care without worrying about hospital bills.",
       overview:
         "Rising healthcare expenses can strain household savings during unexpected illnesses. Our health insurance plans offer individual and family floater coverage so you and your family can access quality medical care without worrying about hospital bills.",
       keyPoints: [
@@ -100,6 +112,9 @@ export const INSURANCE_SECTION = {
       indexLabel: "03",
       category: "insurance",
       title: "Medical Insurance",
+      shortLabel: "Medical",
+      highlight:
+        "Medical insurance delivers focused financial support for inpatient hospitalization, surgeries, day-care procedures, and critical treatments.",
       overview:
         "Medical insurance delivers focused financial support for inpatient hospitalization, surgeries, day-care procedures, and critical treatments. Whether you need a dedicated hospitalization plan or a super top-up policy to strengthen your existing coverage, we help you select clear, dependable terms.",
       keyPoints: [
@@ -113,6 +128,9 @@ export const INSURANCE_SECTION = {
       indexLabel: "04",
       category: "insurance",
       title: "Vehicle Insurance",
+      shortLabel: "Vehicle",
+      highlight:
+        "Protect your personal or commercial vehicle against road accidents, theft, fire, natural calamities, and third-party liabilities.",
       overview:
         "Protect your personal or commercial vehicle against road accidents, theft, fire, natural calamities, and third-party liabilities. VishwaKarma Capital Services assists with new motor insurance policies, timely renewals, and practical add-ons for private cars, two-wheelers, and commercial vehicles.",
       keyPoints: [
@@ -126,6 +144,9 @@ export const INSURANCE_SECTION = {
       indexLabel: "05",
       category: "insurance",
       title: "Flight Insurance",
+      shortLabel: "Flight",
+      highlight:
+        "Our flight insurance plans protect domestic and international travelers against trip cancellations, flight delays, missed connections, lost baggage, and in-transit emergencies during business or leisure travel.",
       overview:
         "Air travel plans can face unexpected disruptions at any time. Our flight insurance plans protect domestic and international travelers against trip cancellations, flight delays, missed connections, lost baggage, and in-transit emergencies during business or leisure travel.",
       keyPoints: [
@@ -139,6 +160,9 @@ export const INSURANCE_SECTION = {
       indexLabel: "06",
       category: "insurance",
       title: "Term Plan Insurance",
+      shortLabel: "Term Plan",
+      highlight:
+        "A term insurance plan is the simplest and most cost-effective way to secure a high-value financial cushion for your family.",
       overview:
         "A term insurance plan is the simplest and most cost-effective way to secure a high-value financial cushion for your family. Focused purely on life protection, it ensures your dependents can maintain their lifestyle and meet ongoing financial obligations in your absence.",
       keyPoints: [
@@ -160,6 +184,9 @@ export const FINANCE_SECTION = {
       indexLabel: "01",
       category: "finance",
       title: "New Car Finance",
+      shortLabel: "New Car",
+      highlight:
+        "We arrange new car loans across leading banks and NBFCs for hatchbacks, sedans, SUVs, electric vehicles, and luxury cars, helping you choose comfortable repayment tenures and smooth documentation.",
       overview:
         "Bring home your brand-new car with straightforward, transparent financing. We arrange new car loans across leading banks and NBFCs for hatchbacks, sedans, SUVs, electric vehicles, and luxury cars, helping you choose comfortable repayment tenures and smooth documentation.",
       keyPoints: [
@@ -173,6 +200,9 @@ export const FINANCE_SECTION = {
       indexLabel: "02",
       category: "finance",
       title: "Used Car Finance",
+      shortLabel: "Used Car",
+      highlight:
+        "VishwaKarma Capital Services facilitates used car loans with fair valuation coordination, clear repayment schedules, and smooth processing for both dealership and private-seller purchases.",
       overview:
         "Buying a pre-owned car is a practical decision, and the right loan makes ownership seamless. VishwaKarma Capital Services facilitates used car loans with fair valuation coordination, clear repayment schedules, and smooth processing for both dealership and private-seller purchases.",
       keyPoints: [
@@ -186,6 +216,9 @@ export const FINANCE_SECTION = {
       indexLabel: "03",
       category: "finance",
       title: "Refinance",
+      shortLabel: "Refinance",
+      highlight:
+        "Our refinance solutions help you restructure active loans to reduce monthly outflows, adjust repayment tenures, or unlock additional top-up funds through a smooth transition to better lending terms.",
       overview:
         "Already servicing an existing car or asset loan? Our refinance solutions help you restructure active loans to reduce monthly outflows, adjust repayment tenures, or unlock additional top-up funds through a smooth transition to better lending terms.",
       keyPoints: [
@@ -199,6 +232,9 @@ export const FINANCE_SECTION = {
       indexLabel: "04",
       category: "finance",
       title: "Home Loan",
+      shortLabel: "Home Loan",
+      highlight:
+        "We help salaried professionals and self-employed applicants compare home loan options across leading banks and housing lenders to secure long-term affordability and timely sanctioning.",
       overview:
         "Purchasing, constructing, or renovating a home is a major milestone. We help salaried professionals and self-employed applicants compare home loan options across leading banks and housing lenders to secure long-term affordability and timely sanctioning.",
       keyPoints: [
@@ -212,6 +248,9 @@ export const FINANCE_SECTION = {
       indexLabel: "05",
       category: "finance",
       title: "Property Loan (Loan Against Property)",
+      shortLabel: "Property Loan",
+      highlight:
+        "Unlock the value of your residential or commercial real estate to fund business expansion, major personal goals, or debt consolidation without selling your property.",
       overview:
         "Unlock the value of your residential or commercial real estate to fund business expansion, major personal goals, or debt consolidation without selling your property. VishwaKarma Capital Services structures Loans Against Property with flexible tenures and multi-lender comparison.",
       keyPoints: [
@@ -225,6 +264,9 @@ export const FINANCE_SECTION = {
       indexLabel: "06",
       category: "finance",
       title: "Business Loan",
+      shortLabel: "Business",
+      highlight:
+        "We work with banks and NBFCs to connect proprietors, partnerships, MSMEs, and companies with practical secured and unsecured business financing.",
       overview:
         "Support your enterprise with timely capital for working capital, inventory, machinery upgrades, or expansion. We work with banks and NBFCs to connect proprietors, partnerships, MSMEs, and companies with practical secured and unsecured business financing.",
       keyPoints: [
@@ -238,6 +280,9 @@ export const FINANCE_SECTION = {
       indexLabel: "07",
       category: "finance",
       title: "Personal Loan",
+      shortLabel: "Personal",
+      highlight:
+        "VishwaKarma Capital Services helps you compare unsecured personal loans across trusted lenders for quick processing and predictable monthly EMIs.",
       overview:
         "Meet personal milestones—such as weddings, travel, medical needs, or home upgrades—without pledging collateral. VishwaKarma Capital Services helps you compare unsecured personal loans across trusted lenders for quick processing and predictable monthly EMIs.",
       keyPoints: [
@@ -251,6 +296,9 @@ export const FINANCE_SECTION = {
       indexLabel: "08",
       category: "finance",
       title: "Commercial Property Finance",
+      shortLabel: "Commercial",
+      highlight:
+        "Grow your commercial footprint by financing shops, offices, showrooms, warehouses, or industrial spaces.",
       overview:
         "Grow your commercial footprint by financing shops, offices, showrooms, warehouses, or industrial spaces. We assist business owners and investors in navigating commercial property lending requirements across major banks and financial institutions.",
       keyPoints: [

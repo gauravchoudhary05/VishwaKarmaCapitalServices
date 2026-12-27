@@ -131,7 +131,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-hairline bg-alabaster"
+      className="sticky top-0 z-40 border-b border-hairline bg-surface"
     >
       <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-4 px-5 md:px-8">
         <Link

@@ -32,7 +32,7 @@ export function PartnerLogoTile({
             height={36}
             loading="eager"
             onError={() => setImageError(true)}
-            className="h-9 w-auto max-w-full object-contain opacity-80 grayscale transition-all duration-200 group-hover:opacity-100 group-hover:grayscale-0"
+            className="max-h-9 w-auto max-w-[128px] object-contain opacity-100 grayscale-0 transition-all duration-200 [@media(hover:hover)]:grayscale [@media(hover:hover)]:opacity-80 [@media(hover:hover)]:hover:grayscale-0 [@media(hover:hover)]:hover:opacity-100 [@media(hover:hover)]:group-hover:grayscale-0 [@media(hover:hover)]:group-hover:opacity-100 sm:max-w-[144px]"
           />
         ) : (
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-brass/50 bg-navy font-serif text-xs font-semibold tracking-wide text-alabaster">
