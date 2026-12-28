@@ -468,8 +468,8 @@ export const CONTACT_DETAILS = {
   phoneHref: "tel:+919509189199",
   whatsapp: "9509189919",
   whatsappHrefBase: "https://wa.me/919509189919",
-  email: "uttamchandjangid@gmail.com",
-  emailHref: "mailto:uttamchandjangid@gmail.com",
+  email: "ucjangid6004@gmail.com",
+  emailHref: "mailto:ucjangid6004@gmail.com",
   address: "Jaipur, Rajasthan",
 } as const;
 

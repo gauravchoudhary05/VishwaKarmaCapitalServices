@@ -155,7 +155,7 @@
 - **Director:** Uttam Chand Jangid
 - **Phone:** 9509189199
 - **WhatsApp:** 9509189919
-- **Email:** uttamchandjangid@gmail.com
+- **Email:** ucjangid6004@gmail.com
 - **Office Address:** Jaipur, Rajasthan
 
 ### Short Footer Disclaimer

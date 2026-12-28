@@ -4,6 +4,7 @@ import { useState } from "react";
 import { RevealSection } from "@/components/ui/RevealSection";
 import {
   ALL_SERVICES,
+  BRAND,
   buildWhatsAppUrl,
   CONTACT_DETAILS,
   FINANCE_SECTION,
@@ -11,6 +12,10 @@ import {
 } from "@/data/content";
 import { formatInr } from "@/lib/emi";
 import { useServiceSelection } from "@/lib/selection-context";
+
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 
 interface FormErrors {
   fullName?: string;
@@ -22,9 +27,40 @@ interface SubmittedPayload {
   readonly fullName: string;
   readonly phone: string;
   readonly email: string;
+  readonly serviceCategory: string;
   readonly serviceTitle: string;
   readonly notes: string;
   readonly emiLine: string | null;
+}
+
+interface Web3FormsResponse {
+  readonly success?: boolean;
+  readonly message?: string;
+}
+
+function buildInquirySummaryText(payload: SubmittedPayload): string {
+  const lines = [
+    `Name: ${payload.fullName}`,
+    `Phone / WhatsApp: ${payload.phone}`,
+    `Category: ${payload.serviceCategory}`,
+    `Service: ${payload.serviceTitle}`,
+  ];
+  if (payload.email) {
+    lines.push(`Email: ${payload.email}`);
+  }
+  if (payload.emiLine) {
+    lines.push(`EMI Estimate: ${payload.emiLine}`);
+  }
+  if (payload.notes) {
+    lines.push(`Notes: ${payload.notes}`);
+  }
+  return lines.join("\n");
+}
+
+function buildMailtoDraftHref(payload: SubmittedPayload): string {
+  const subject = `Consultation Request: ${payload.serviceTitle} — ${payload.fullName}`;
+  const body = `Hello VishwaKarma Capital Services,\n\nPlease review my consultation request:\n\n${buildInquirySummaryText(payload)}`;
+  return `${CONTACT_DETAILS.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function normalizeIndianPhone(raw: string): string {
@@ -59,7 +95,10 @@ export function ConsultationForm() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedPayload | null>(null);
   const [showWhatsAppDraft, setShowWhatsAppDraft] = useState(false);
 
@@ -67,18 +106,39 @@ export function ConsultationForm() {
     ALL_SERVICES.find((item) => item.id === inquiryServiceId) ??
     ALL_SERVICES[0];
 
+  const serviceCategoryHeading =
+    selectedService.category === "insurance"
+      ? INSURANCE_SECTION.heading
+      : FINANCE_SECTION.heading;
+
   const emiSummaryText = emiSummary
     ? `${emiSummary.loanType} — Principal ${formatInr(emiSummary.principalInr)}, ${emiSummary.tenureMonths} months at ${emiSummary.interestRate}% p.a. (Indicative EMI: ${formatInr(emiSummary.monthlyEmi)}/mo)`
     : null;
 
-  const whatsAppDraftMessage = `Hello VishwaKarma Capital Services, I would like guidance regarding ${selectedService.title}.${
-    emiSummaryText ? ` Reference estimate: ${emiSummaryText}.` : ""
-  }`;
+  const currentDraftPayload: SubmittedPayload = {
+    fullName: fullName.trim() || "Client",
+    phone: phone.trim() || "Not provided",
+    email: email.trim(),
+    serviceCategory: serviceCategoryHeading,
+    serviceTitle: selectedService.title,
+    notes: notes.trim(),
+    emiLine: emiSummaryText,
+  };
+
+  const whatsAppDraftMessage = submitted
+    ? `Hello VishwaKarma Capital Services, I have requested a consultation callback.\n\n${buildInquirySummaryText(submitted)}`
+    : `Hello VishwaKarma Capital Services, I would like guidance regarding ${selectedService.title}.${
+        emiSummaryText ? ` Reference estimate: ${emiSummaryText}.` : ""
+      }`;
 
   const whatsAppHref = buildWhatsAppUrl(whatsAppDraftMessage);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
+
     const nextErrors: FormErrors = {};
 
     if (fullName.trim().length < 2) {
@@ -95,6 +155,7 @@ export function ConsultationForm() {
     }
 
     setErrors(nextErrors);
+    setSubmitError(null);
 
     if (Object.keys(nextErrors).length > 0) {
       const firstInvalidId = nextErrors.fullName
@@ -106,14 +167,75 @@ export function ConsultationForm() {
       return;
     }
 
-    setSubmitted({
+    if (botcheck) {
+      return;
+    }
+
+    const payload: SubmittedPayload = {
       fullName: fullName.trim(),
       phone: phone.trim(),
       email: email.trim(),
+      serviceCategory: serviceCategoryHeading,
       serviceTitle: selectedService.title,
       notes: notes.trim(),
       emiLine: emiSummaryText,
-    });
+    };
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setSubmitError(
+        `Email delivery key is not configured yet (set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY in .env.local). You can still send these details directly to ${CONTACT_DETAILS.email} or on WhatsApp below.`,
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const requestBody: Record<string, string | boolean> = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New Callback Request: ${payload.serviceTitle} — ${payload.fullName}`,
+        from_name: BRAND.name,
+        name: payload.fullName,
+        phone: payload.phone,
+        service_category: payload.serviceCategory,
+        selected_service: payload.serviceTitle,
+        emi_estimate: payload.emiLine ?? "None attached",
+        notes: payload.notes || "None provided",
+        botcheck: false,
+      };
+
+      if (payload.email) {
+        requestBody.email = payload.email;
+        requestBody.replyto = payload.email;
+      }
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      const result = (await response.json()) as Web3FormsResponse;
+
+      if (!response.ok || !result.success) {
+        setSubmitError(
+          result.message ||
+            `We could not email your request right now. Please try again or email ${CONTACT_DETAILS.email} directly.`,
+        );
+        return;
+      }
+
+      setSubmitted(payload);
+    } catch {
+      setSubmitError(
+        `Network error while sending your request. Please try again or send your inquiry directly to ${CONTACT_DETAILS.email} or WhatsApp.`,
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleReset() {
@@ -122,7 +244,9 @@ export function ConsultationForm() {
     setPhone("");
     setEmail("");
     setNotes("");
+    setBotcheck(false);
     setErrors({});
+    setSubmitError(null);
   }
 
   return (
@@ -278,7 +402,7 @@ export function ConsultationForm() {
                 <div className="flex items-center gap-3">
                   <span aria-hidden="true" className="h-[1px] w-8 bg-brass" />
                   <p className="text-xs font-medium tracking-[0.08em] text-brass-text uppercase">
-                    Callback Request Recorded
+                    Callback Request Sent
                   </p>
                 </div>
 
@@ -291,7 +415,14 @@ export function ConsultationForm() {
                   <strong className="font-semibold text-navy">
                     {submitted.serviceTitle}
                   </strong>{" "}
-                  have been prepared. Our advisory desk coordinates callbacks via{" "}
+                  have been sent to our advisory desk at{" "}
+                  <a
+                    href={CONTACT_DETAILS.emailHref}
+                    className="font-medium text-navy underline"
+                  >
+                    {CONTACT_DETAILS.email}
+                  </a>
+                  . We also coordinate callbacks via{" "}
                   <a
                     href={CONTACT_DETAILS.phoneHref}
                     className="font-medium text-navy underline tabular-nums"
@@ -569,12 +700,51 @@ export function ConsultationForm() {
                   />
                 </div>
 
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  checked={botcheck}
+                  onChange={(event) => setBotcheck(event.target.checked)}
+                  className="hidden"
+                />
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="space-y-3 rounded-lg border border-[#9B2C2C]/35 bg-[#FDF2F2] px-4 py-3 text-xs leading-relaxed text-[#7F1D1D]"
+                  >
+                    <p className="font-medium">{submitError}</p>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={buildMailtoDraftHref(currentDraftPayload)}
+                        className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-3.5 py-1.5 text-xs font-medium text-surface transition-colors hover:bg-[#19335c]"
+                      >
+                        Send via Email App
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          `Hello VishwaKarma Capital Services, I would like a callback.\n\n${buildInquirySummaryText(currentDraftPayload)}`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center rounded-lg border border-navy/30 bg-surface px-3.5 py-1.5 text-xs font-medium text-navy transition-colors hover:border-navy hover:bg-alabaster"
+                      >
+                        Send on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-6 py-3.5 text-sm font-medium text-surface shadow-[0_6px_16px_-6px_rgba(15,35,66,0.28)] transition-colors hover:bg-[#19335c]"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center justify-center rounded-lg border border-navy bg-navy px-6 py-3.5 text-sm font-medium text-surface shadow-[0_6px_16px_-6px_rgba(15,35,66,0.28)] transition-colors hover:bg-[#19335c] disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    Request Callback
+                    {isSubmitting ? "Sending Request..." : "Request Callback"}
                   </button>
                   <p className="text-xs text-charcoal">
                     No credit pull or obligation.
